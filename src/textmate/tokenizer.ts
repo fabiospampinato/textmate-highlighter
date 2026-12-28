@@ -71,15 +71,15 @@ class Tokenizer<Grammar extends string, Theme extends string> {
         const value = line.substring ( startIndex, endIndex );
 
         const bits = tokens[ti + 1];
-        const colorBits = ( bits & 0b00000000011111111100000000000000 ) >>> 15;
-        const backgroundColorBits = ( bits & 0b11111111100000000000000000000000 ) >>> 24;
-        const fontBits = ( bits & 0b00000000000000000011100000000000 ) >>> 11;
+        const colorBits = ( bits & 0b00000000111111111000000000000000 ) >>> 15;
+        const backgroundColorBits = ( bits & 0b11111111000000000000000000000000 ) >>> 24;
+        const fontBits = ( bits & 0b00000000000000000111100000000000 ) >>> 11;
 
         const color = colors[colorBits] || '';
         const backgroundColor = colors[backgroundColorBits] || '';
-        const fontStyle = styles[fontBits] || '';
-        const fontWeight = weights[fontBits] || '';
-        const textDecoration = decorations[fontBits] || '';
+        const fontStyle = styles[fontBits & 1] || '';
+        const fontWeight = weights[fontBits & 2] || '';
+        const textDecoration = [decorations[fontBits & 4], fontBits & 8 ? 'line-through' : ''].filter ( Boolean ).join ( ' ' );
 
         const token: TextMateToken = { value, startIndex, endIndex, color, backgroundColor, fontStyle, fontWeight, textDecoration };
 
